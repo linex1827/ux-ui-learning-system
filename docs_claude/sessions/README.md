@@ -5,8 +5,9 @@
 - **Project type:** Russian-language UX/UI knowledge base + Izde production workflow + study system
 - **Stack:** Markdown + Cowork Desktop + Figma MCP + Claude Design
 - **Git:** not initialised
-- **Sessions:** 4
-- **Last update:** 2026-05-01
+- **Sessions:** 5
+- **Last update:** 2026-05-04
+- **Knowledge base:** 156 files / 76,388 lines (unified в `02_reference/research/`, 15 sections — после Session 005 reorg)
 
 ---
 
@@ -77,6 +78,43 @@
 - **Пустые папки 03/04/05 — by design для user-content, но infrastructure (READMEs, templates) отсутствовала** → пользователь воспринял как «проект неполный». Это паттерн знаний для rule 06.
 
 **Файлов создано/изменено:** +38 новых, +8900 строк.
+
+---
+
+## День 4 — 2026-05-03..04 | MAJOR REORG: roadmap + research → unified knowledge base
+
+| # | Сессия | Что сделано | Ключевые артефакты |
+|---|--------|-------------|----------------------|
+| 005 | [session_005](2026-05-04/session_005.md) | Полная реструктуризация `02_reference/`: roadmap (56) + research (11) → unified `02_reference/research/` 15 sections / 156 files / 76K lines. ~85 новых deep-dive файлов via 16 параллельных агентов (2 batches). 374 cross-refs обновлены через 2-pass Python script (550 internal refs verified, 0 broken). External refs (CLAUDE.md/INDEX.md/LEARNING_PATH/study_system/practice/.claude/rules/docs_claude) намеренно не тронуты — Phase 2. | `02_reference/research/{15 sections × 156 files}`, `START_HERE.md`, `INDEX_BY_WEEK.md`, `README.md` rewrite, `_old_*` 3 preserved |
+
+**Итог дня 4:**
+~85 новых файлов покрыли ~75 ранее упомянутых но не задокументированных tools/sources — Mobbin/Page Flows/Refero/UX Archive/Nicelydone/SaaSFrame/Screenlane deep + 8 analytics tools (PostHog/Amplitude/Mixpanel/Hotjar/FullStory/Contentsquare/Statsig/Optimizely) + 10 AI tools (Uizard/Relume/Visily/UX Pilot/Framer AI/v0/Bolt/Lovable/prompts library/Anthropic Skills) + 5 DS vendors (Carbon/Polaris/Fluent/Atlassian/GOV.UK) + 14 travel app components + 4 app breakdowns (Airbnb/Booking/Agoda+Expedia+Vrbo/Tripadvisor+Hopper) + Linear/Stripe culture + Spotify Encore + Airbnb DLS + Code Connect + DTCG + EAA + screen readers + 13 thought leaders + travel/housing playbook 1086 lines (capstone reference).
+
+**Ключевые решения:**
+- **15-section by knowledge TYPE** (concept/methodology/tool/case/standard/career/resource), НЕ lifecycle/use-mode (user explicit reject первой версии)
+- **Drop NN_ prefix** у filenames при move; keep NN_ в section folders
+- **НЕ создавать backup** `_archive/` (user explicit «не трогай бэкап файлы»)
+- **НЕ обновлять external refs** в Phase 1 (user «не трогай ты их потом обновишь»)
+- **16 параллельных агентов** — 10 в Batch 1, 6+1 в Batch 2; ≤7 файлов на агента (per known issue 06 #3)
+- **Python для cross-refs** не sed (macOS sed quirks); 2-pass требовался
+
+**Discoveries:**
+- Cross-refs update требовал 2-pass: первый regex поймал 309/374, второй pass с `research_remap` dict caught остальные 65
+- v0 ARR ≠ $400M (это Lovable, $6.6B valuation); v0 ~$42M ARR — myth corrected
+- Screenlane/DesignVault больше не существуют как separate products (acquisitions/redirects)
+- EAA enforcement 28.06.2025 уже в силе (8 месяцев перед сессией)
+- Spotify Encore EncoreGPT — название НЕ verified в primary sources (CONFIDENCE: LOW marker)
+- Mobbin pricing +91% YoY price increase (per SpendHound)
+- 5 файлов вышли за норму 400-700 (justified: travel_playbook 1086, code_connect 987, components 870/944, ux_testing 783, prompts library 702)
+
+**Поправки юзера (КРИТИЧНО — recurring):**
+- «ты в этом уверен??? мне кажется критическая честность тут не к чему» — пользователь reads честные timeline estimates как rationalization. Для routine work execute и demonstrate скорость, не давать big estimates upfront
+- «как ты делишь мне не нравится, раздели по типам знаний» — backend-mind предпочитает abstraction-based categorization
+- «6a-6g вот так не надо делать» — letter-suffix subfolders rejected
+- «за раз хочу все сделать и не тянуть» — пользователь предпочитает one-shot completeness; spawn many parallel agents без ограничений
+- «ты знаешь какой я вариант выбрал» — не задавать дублирующих confirmation questions
+
+**Файлов создано/изменено:** +89 новых deep-dives + 67 moved + 4 entry points = 156 в unified KB.
 
 ---
 
